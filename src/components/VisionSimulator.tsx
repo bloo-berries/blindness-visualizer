@@ -5,8 +5,10 @@ import {
   Container,
   Paper,
   Typography,
-  Box
+  Box,
+  Button
 } from '@mui/material';
+import { SwapHoriz } from '@mui/icons-material';
 import Visualizer from './Visualizer';
 import { ControlPanel } from './ControlPanel';
 import InputSelector from './InputSelector';
@@ -22,9 +24,21 @@ import { createDefaultEffects } from '../data/visualEffects';
 const VisionSimulator: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { t } = useTranslation();
-  const [activeStep, setActiveStep] = useState(0);
+
+  // Derive active step from URL search params
+  const activeStep = searchParams.get('step') === 'conditions' ? 1 : 0;
+  const setActiveStep = useCallback((step: number) => {
+    setSearchParams(prev => {
+      if (step === 1) {
+        prev.set('step', 'conditions');
+      } else {
+        prev.delete('step');
+      }
+      return prev;
+    });
+  }, [setSearchParams]);
   const [inputSource, setInputSource] = useState<InputSource>({
     type: 'youtube',
   });
@@ -72,7 +86,7 @@ const VisionSimulator: React.FC = () => {
         setActiveStep(1);
       }
     }
-  }, [searchParams]);
+  }, [searchParams, setActiveStep]);
 
   // Handle pre-configured conditions from famous people page
   useEffect(() => {
@@ -100,7 +114,7 @@ const VisionSimulator: React.FC = () => {
       // Skip to the conditions step (now the final step)
       setActiveStep(1);
     }
-  }, [location.state]);
+  }, [location.state, setActiveStep]);
 
   const handleToggle = useCallback((id: string) => {
     const FULL_INTENSITY_IDS = [
@@ -142,7 +156,17 @@ const VisionSimulator: React.FC = () => {
     });
   }, [pushHistory]);
 
+  // Live update during drag — no history push to avoid flooding undo stack
   const handleIntensityChange = useCallback((id: string, intensity: number) => {
+    setEffects(prevEffects =>
+      prevEffects.map(effect =>
+        effect.id === id ? { ...effect, intensity } : effect
+      )
+    );
+  }, []);
+
+  // Push history only when the slider is released (onChangeCommitted)
+  const handleIntensityCommit = useCallback((id: string, intensity: number) => {
     setEffects(prevEffects => {
       pushHistory(prevEffects);
       return prevEffects.map(effect =>
@@ -152,14 +176,14 @@ const VisionSimulator: React.FC = () => {
   }, [pushHistory]);
 
   const handleNext = () => {
-    setActiveStep((prevStep) => prevStep + 1);
+    setActiveStep(1);
   };
 
   const handleBack = () => {
     if (preconfiguredPerson && activeStep === 1) {
       navigate('/famous-people');
     } else {
-      setActiveStep((prevStep) => prevStep - 1);
+      setActiveStep(0);
     }
   };
 
@@ -171,7 +195,7 @@ const VisionSimulator: React.FC = () => {
       return;
     }
     setInputSource(source);
-    
+
     // Auto-advance to next step when Demo Video or Image is selected
     if (source.type === 'youtube' || source.type === 'image') {
 
@@ -179,7 +203,7 @@ const VisionSimulator: React.FC = () => {
         setActiveStep(1);
       }, 300); // Small delay for better UX
     }
-  }, []);
+  }, [setActiveStep]);
 
   const getStepContent = (step: number) => {
     switch (step) {
@@ -194,11 +218,24 @@ const VisionSimulator: React.FC = () => {
         );
       case 1:
         return (
-          <Box sx={{ p: 1.5, flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <Box sx={{ p: { xs: 0.5, md: 1.5 }, flex: 1, display: 'flex', flexDirection: 'column' }}>
+            {!isFamousPeopleMode && (
+              <Box sx={{ mb: 1, display: 'flex', justifyContent: 'flex-start' }}>
+                <Button
+                  size="small"
+                  startIcon={<SwapHoriz />}
+                  onClick={() => setActiveStep(0)}
+                  sx={{ textTransform: 'none', fontSize: '0.8rem' }}
+                >
+                  {t('simulator.changeSource', 'Change source')}
+                </Button>
+              </Box>
+            )}
             <ControlPanel
               effects={effects}
               onToggle={handleToggle}
               onIntensityChange={handleIntensityChange}
+              onIntensityCommit={handleIntensityCommit}
               onDeselectAll={handleDeselectAll}
               onUndo={handleUndo}
               canUndo={historyRef.current.length > 0}
@@ -298,14 +335,16 @@ const VisionSimulator: React.FC = () => {
       </a>
       <Container
         maxWidth={false}
+        disableGutters
         sx={{
           maxWidth: activeStep === 1
             ? { xs: '100%', sm: '100%', md: '1000px', lg: '1400px' }
             : { xs: '100%', sm: '100%', md: '1000px' },
-          pt: { xs: 8, md: 10 },
-          pb: 2,
+          px: { xs: 0, md: 2 },
+          pt: { xs: 7, md: 10 },
+          pb: { xs: 0, md: 2 },
           transition: 'max-width 0.3s ease',
-          minHeight: 'calc(100vh - 64px)',
+          minHeight: 'calc(100dvh - 64px)',
           display: 'flex',
           flexDirection: 'column',
         }}
@@ -317,11 +356,11 @@ const VisionSimulator: React.FC = () => {
         <Paper
           elevation={0}
           sx={{
-            p: 2,
-            pt: 1.5,
+            p: { xs: 0, md: 2 },
+            pt: { xs: 1, md: 1.5 },
             pb: 1,
-            borderRadius: 3,
-            border: '1px solid #e2e8f0',
+            borderRadius: { xs: 0, md: 3 },
+            border: { xs: 'none', md: '1px solid #e2e8f0' },
             backgroundColor: 'background.paper',
             flex: 1,
             display: 'flex',

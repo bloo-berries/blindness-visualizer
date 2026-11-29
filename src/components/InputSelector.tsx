@@ -207,57 +207,21 @@ const InputSelector: React.FC<InputSelectorProps> = ({ currentSource, onSourceCh
           })()}
         </Grid>
 
-        {/* Premium options - Side by side */}
+        {/* Premium teaser - single compact line */}
         <Grid item xs={12}>
-          <Grid container spacing={1.5} justifyContent="center">
-            {inputOptions
-              .filter(option => option.isPremium)
-              .map((option) => (
-                <Grid item xs={6} sm={6} md={5} key={option.type}>
-                  <Card
-                    sx={{
-                      cursor: 'not-allowed',
-                      height: '100%',
-                      transition: '0.3s',
-                      opacity: 0.6,
-                    }}
-                    role="button"
-                    tabIndex={-1}
-                    aria-label={`${option.title} (Coming Soon - Premium Feature)`}
-                    aria-describedby={`${option.type}-description`}
-                  >
-                    <CardContent sx={{ textAlign: 'center', position: 'relative', p: 1.5 }}>
-                      <Box sx={{ fontSize: '32px', mb: 1 }}>
-                        {option.icon}
-                      </Box>
-                      <Typography variant="body1" component="div" sx={{ mt: 1, fontWeight: 600 }}>
-                        {option.title}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" id={`${option.type}-description`} sx={{ mt: 0.5, fontSize: '0.75rem' }}>
-                        {option.description}
-                      </Typography>
-                      <Box sx={{ mt: 0.5 }}>
-                        <Chip
-                          icon={<Star sx={{ color: 'var(--color-primary-accent) !important' }} />}
-                          label={t('inputSelector.comingSoon', 'Coming Soon: Premium Feature')}
-                          variant="outlined"
-                          sx={{
-                            fontWeight: 'bold',
-                            fontSize: '0.65rem',
-                            height: '18px',
-                            color: 'var(--color-primary-accent)',
-                            borderColor: 'var(--color-primary-accent)',
-                            '& .MuiChip-icon': {
-                              fontSize: '12px'
-                            }
-                          }}
-                        />
-                      </Box>
-                    </CardContent>
-                  </Card>
-                </Grid>
-              ))}
-          </Grid>
+          <Box sx={{ maxWidth: '500px', mx: 'auto', textAlign: 'center', py: 0.5 }}>
+            <Chip
+              icon={<Star sx={{ color: 'var(--color-primary-accent) !important', fontSize: '14px !important' }} />}
+              label={t('inputSelector.liveCamera', 'Live camera & mobile app — coming soon')}
+              variant="outlined"
+              sx={{
+                fontWeight: 500,
+                fontSize: '0.75rem',
+                color: 'text.secondary',
+                borderColor: 'divider',
+              }}
+            />
+          </Box>
         </Grid>
       </Grid>
 
@@ -373,7 +337,8 @@ const InputSelector: React.FC<InputSelectorProps> = ({ currentSource, onSourceCh
               }
             }
           }}
-          aria-label="Upload an image"
+          capture="environment"
+          aria-label="Take or upload a photo"
         />
       </Box>
 

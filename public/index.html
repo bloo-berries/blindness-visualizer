@@ -6,7 +6,7 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
-    <meta name="theme-color" content="#1976d2" />
+    <meta name="theme-color" content="#1c2b3a" />
 
     <meta name="keywords" content="blindness visualizer, what does blindness look like, blind simulator online, vision loss simulator, The Blind Spot, vision simulator, blindness simulator, visual impairment, color blindness test, macular degeneration, glaucoma simulation, cataracts, retinitis pigmentosa, low vision, vision loss, accessibility, empathy tool, visual disability, eye conditions, vision conditions glossary, famous blind people" />
     <meta name="author" content="The Blind Spot" />
@@ -159,40 +159,7 @@
       ]
     }
     </script>
-    <!-- Wistia Player Scripts -->
-    <script>
-      // Load Wistia scripts with error handling
-      function loadWistiaScript(src, type) {
-        return new Promise((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = src;
-          script.async = true;
-          if (type) script.type = type;
-          script.onload = resolve;
-          script.onerror = () => {
-            console.warn('Failed to load Wistia script:', src);
-            resolve(); // Resolve anyway to not block the app
-          };
-          document.head.appendChild(script);
-        });
-      }
-      
-      // Load Wistia scripts
-      Promise.all([
-        loadWistiaScript('https://fast.wistia.com/player.js'),
-        loadWistiaScript('https://fast.wistia.com/embed/qjdv24o4kb.js', 'module')
-      ]).catch(err => {
-        console.warn('Some Wistia scripts failed to load:', err);
-      });
-    </script>
-    <style>
-      wistia-player[media-id='qjdv24o4kb']:not(:defined) { 
-        background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/qjdv24o4kb/swatch'); 
-        display: block; 
-        filter: blur(5px); 
-        padding-top:37.92%; 
-      }
-    </style>
+    <!-- Wistia player scripts are loaded on-demand by the About page -->
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

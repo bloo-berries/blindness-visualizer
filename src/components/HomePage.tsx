@@ -59,7 +59,7 @@ const HomePage: React.FC = () => {
   const isMobile = useMediaQuery(useTheme().breakpoints.down('md'));
 
   return (
-    <Box sx={{ minHeight: '100vh', backgroundColor: 'background.default', pb: 10 }}>
+    <Box sx={{ minHeight: '100dvh', backgroundColor: 'background.default', pb: 10 }}>
       <PageMeta
         title="Vision Condition Simulator"
         description={`Experience and understand blindness and visual impairments through real-time simulations. Explore color blindness, macular degeneration, glaucoma, cataracts, and ${CONDITION_COUNT}+ vision conditions. Profiles ${PERSON_COUNT}+ famous people.`}

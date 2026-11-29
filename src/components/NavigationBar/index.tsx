@@ -93,6 +93,7 @@ const NavigationBar: React.FC<NavigationBarProps> = ({
         top: 0,
         left: 0,
         right: 0,
+        pt: 'env(safe-area-inset-top)',
         backgroundColor: 'var(--color-navbar-bg)',
         backdropFilter: { xs: 'none', md: 'blur(10px)' },
         borderTop: 'none !important',

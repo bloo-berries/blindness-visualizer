@@ -101,7 +101,7 @@ function buildTheme(mode: ThemeMode) {
       grey: p.grey as Record<string, string>,
     },
     typography: {
-      fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       h1: { fontWeight: 600, fontSize: '2.5rem', lineHeight: 1.2 },
       h2: { fontWeight: 500, fontSize: '2rem', lineHeight: 1.3 },
       h3: { fontWeight: 500, fontSize: '1.5rem', lineHeight: 1.4 },
@@ -220,7 +220,7 @@ const ThemedApp: React.FC = () => {
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
-              minHeight: '100vh',
+              minHeight: '100dvh',
               bgcolor: 'background.default'
             }}
           >

@@ -27,6 +27,7 @@ interface ControlPanelProps {
   effects: VisualEffect[];
   onToggle: (id: string) => void;
   onIntensityChange: (id: string, intensity: number) => void;
+  onIntensityCommit?: (id: string, intensity: number) => void;
   onDeselectAll: () => void;
   diplopiaSeparation?: number;
   diplopiaDirection?: number;
@@ -42,6 +43,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
   effects,
   onToggle,
   onIntensityChange,
+  onIntensityCommit,
   onDeselectAll,
   diplopiaSeparation = 1.0,
   diplopiaDirection = 0.0,
@@ -203,7 +205,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           {intensityAnnouncement}
         </Box>
 
-        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 2, alignItems: 'flex-start', flex: 1 }}>
+        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 2, alignItems: 'flex-start', flex: 1, overflowX: { xs: 'hidden', md: 'visible' } }}>
           {/* Left side: List of vision conditions */}
           <Box sx={{ order: { xs: 2, md: 1 }, flex: '1', width: { xs: '100%', md: 'auto' } }}>
             <EffectList
@@ -225,14 +227,17 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
           <Box sx={{
             order: { xs: 1, md: 2 },
             flex: '1.5',
-            position: { xs: 'static', md: 'sticky' },
-            top: { xs: 72, md: 16 },
+            position: 'sticky',
+            top: { xs: 'calc(56px + env(safe-area-inset-top))', md: 16 },
             zIndex: 10,
             alignSelf: 'flex-start',
             width: { xs: '100%', md: 'auto' },
             minWidth: { md: '500px' },
+            mx: { xs: -1.5, md: 0 },
+            bgcolor: { xs: 'background.default', md: 'transparent' },
+            boxShadow: { xs: '0 8px 16px -12px rgba(0,0,0,.6)', md: 'none' },
           }}>
-            <Box sx={{ maxHeight: { xs: '35vh', md: 'none' }, overflow: 'hidden' }}>
+            <Box sx={{ aspectRatio: '16 / 9', maxHeight: { xs: '42svh', md: 'none' }, overflow: 'hidden' }}>
               {visualizerSlot}
             </Box>
 
@@ -247,7 +252,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
                     aria-label={t('controlPanel.decreaseSeverity', 'Decrease severity')}
                     onClick={() => {
                       const newVal = Math.max(0, currentHighlightedEffect.intensity - 0.1);
-                      handleIntensityChange(currentHighlightedEffect.id, newVal);
+                      onIntensityCommit?.(currentHighlightedEffect.id, newVal);
                     }}
                     size="small"
                     sx={{ minWidth: 44, minHeight: 44 }}
@@ -257,6 +262,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
                   <Slider
                     value={currentHighlightedEffect.intensity * 100}
                     onChange={(_, value) => handleIntensityChange(currentHighlightedEffect.id, (value as number) / 100)}
+                    onChangeCommitted={(_, value) => onIntensityCommit?.(currentHighlightedEffect.id, (value as number) / 100)}
                     valueLabelDisplay="auto"
                     valueLabelFormat={value => `${value}%`}
                     getAriaValueText={(value) => `${value}%`}
@@ -278,7 +284,7 @@ const ControlPanel: React.FC<ControlPanelProps> = ({
                     aria-label={t('controlPanel.increaseSeverity', 'Increase severity')}
                     onClick={() => {
                       const newVal = Math.min(1, currentHighlightedEffect.intensity + 0.1);
-                      handleIntensityChange(currentHighlightedEffect.id, newVal);
+                      onIntensityCommit?.(currentHighlightedEffect.id, newVal);
                     }}
                     size="small"
                     sx={{ minWidth: 44, minHeight: 44 }}

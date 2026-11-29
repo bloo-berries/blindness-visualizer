@@ -12,7 +12,7 @@ const NotFoundPage: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <Box sx={{ minHeight: '100vh', backgroundColor: 'background.default', pb: 10 }}>
+    <Box sx={{ minHeight: '100dvh', backgroundColor: 'background.default', pb: 10 }}>
       <PageMeta
         title="Page Not Found"
         description="The page you're looking for doesn't exist."

@@ -39,7 +39,7 @@ class ErrorBoundary extends Component<Props, State> {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            minHeight: '100vh',
+            minHeight: '100dvh',
             p: 3,
             backgroundColor: '#f5f5f5'
           }}

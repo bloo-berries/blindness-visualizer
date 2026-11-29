@@ -166,7 +166,7 @@ const FeedbackPage: React.FC = () => {
   const isFormValid = formData.name.trim() && formData.email.trim() && formData.subject.trim() && formData.message.trim();
 
   return (
-    <Box sx={{ minHeight: '100vh', backgroundColor: 'background.default', pb: 10 }}>
+    <Box sx={{ minHeight: '100dvh', backgroundColor: 'background.default', pb: 10 }}>
       <PageMeta
         title="Send Feedback"
         description="Share your feedback, report bugs, or suggest features for The Blind Spot. Help us improve the vision condition simulator."

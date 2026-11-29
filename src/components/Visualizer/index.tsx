@@ -227,7 +227,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
       position: 'relative',
       width: '100%',
       height: { xs: 'auto', md: '600px' },
-      minHeight: { xs: '300px', md: 'auto' },
+      aspectRatio: { xs: '16 / 9', md: 'auto' },
       '@keyframes visualSnowAnimation': {
         '0%': { backgroundPosition: '0% 0%', opacity: 1 },
         '25%': { backgroundPosition: '100% 0%', opacity: 1.05 },
@@ -254,7 +254,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
           action={
             inputSource.type === 'webcam' && (
               <Button color="inherit" size="small" onClick={handleRetryCamera} disabled={isLoading}>
-                Retry
+                {t('visualizer.retry', 'Retry')}
               </Button>
             )
           }
@@ -280,7 +280,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
       </div>
 
       {inputSource.type === 'image' && inputSource.url && (
-        <Box ref={imageContainerRef} sx={{ position: 'relative', width: '100%', height: '100%', minHeight: { xs: '250px', md: 'auto' }, overflow: 'hidden', backgroundColor: '#000' }}>
+        <Box ref={imageContainerRef} sx={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', backgroundColor: '#000' }}>
           {!showComparison && (
             <Box sx={{ position: 'absolute', top: '10px', left: '10px', zIndex: 10000, display: 'flex', gap: 1 }}>
               <Button
@@ -305,7 +305,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
                   }
                 }}
               >
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Compare</Box>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t('visualizer.compare', 'Compare')}</Box>
               </Button>
             </Box>
           )}
@@ -334,7 +334,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
                 }
               }}
             >
-              <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{isSaving ? 'Saving...' : 'Save'}</Box>
+              <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{isSaving ? t('visualizer.saving', 'Saving...') : t('visualizer.save', 'Save')}</Box>
             </Button>
             <Button
               variant="contained"
@@ -357,7 +357,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
                 }
               }}
             >
-              <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Fullscreen</Box>
+              <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t('visualizer.fullscreen', 'Fullscreen')}</Box>
             </Button>
           </Box>
 
@@ -414,7 +414,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
               borderRadius: '4px', fontSize: '14px', textAlign: 'center', maxWidth: '90%'
             }}>
               <Typography variant="body2" sx={{ color: 'white', fontWeight: 500 }}>
-                Audio is playing - The complete blackness you see is the correct visualization of complete blindness
+                {t('visualizer.completeBlindnessNotice', 'Audio is playing - The complete blackness you see is the correct visualization of complete blindness')}
               </Typography>
             </Box>
           )}
@@ -449,7 +449,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
                   }
                 }}
               >
-                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Compare</Box>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{t('visualizer.compare', 'Compare')}</Box>
               </Button>
             </Box>
           )}
@@ -514,7 +514,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
         }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-          <Typography variant="h6">Visualization Description</Typography>
+          <Typography variant="h6">{t('visualizer.description', 'Visualization Description')}</Typography>
           <Box sx={{ display: 'flex', gap: 1 }}>
             {!showComparison && (
               <Button
@@ -523,7 +523,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
                 onClick={handleToggleComparison}
                 disabled={isLoading}
               >
-                Show Comparison
+                {t('visualizer.showComparison', 'Show Comparison')}
               </Button>
             )}
             {showComparison && (
@@ -533,7 +533,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
                 onClick={handleToggleComparison}
                 disabled={isLoading}
               >
-                Back to Full Simulation
+                {t('visualizer.backToSimulation', 'Back to Full Simulation')}
               </Button>
             )}
             <Button
@@ -547,7 +547,7 @@ const Visualizer: React.FC<VisualizerProps> = ({
               sx={{ minWidth: 140 }}
               title="Save your vision simulation result (Ctrl+S or Cmd+S)"
             >
-              {isSaving ? 'Saving...' : 'Save Result'}
+              {isSaving ? t('visualizer.saving', 'Saving...') : t('visualizer.saveResult', 'Save Result')}
             </Button>
           </Box>
         </Box>

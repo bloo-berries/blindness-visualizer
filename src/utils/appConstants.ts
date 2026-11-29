@@ -22,7 +22,7 @@ const FAMOUS_PEOPLE_VIDEO_ID = '6BPuGeS6O4w'; // Same video for now, but can be 
  * - iv_load_policy=3: disable annotations
  * - vq=hd1080: request 1080p quality to avoid blurry playback
  */
-const YOUTUBE_PARAMS = 'autoplay=1&mute=1&controls=1&enablejsapi=1&rel=0&modestbranding=1&playsinline=1&disablekb=1&iv_load_policy=3&vq=hd1080';
+const YOUTUBE_PARAMS = 'autoplay=1&mute=1&controls=1&enablejsapi=1&rel=0&modestbranding=1&playsinline=1&disablekb=1&iv_load_policy=3';
 
 export const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${DEMO_VIDEO_ID}?${YOUTUBE_PARAMS}`;
 

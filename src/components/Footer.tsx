@@ -1,25 +1,34 @@
 import React from 'react';
 import { Box, Container, Typography, Link, Button, IconButton, Tooltip } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Favorite, GitHub as GitHubIcon } from '@mui/icons-material';
 
 const Footer: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { t } = useTranslation();
-  
+
+  // Hide footer entirely on the simulator page on mobile
+  const isSimulator = location.pathname === '/simulator';
+
   return (
     <Box
       component="footer"
       sx={{
         py: { xs: 0.75, sm: 1 },
         bgcolor: 'var(--color-footer-bg)',
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        zIndex: 10001,
-        borderTop: '1px solid var(--color-border)'
+        // Static on mobile, fixed on desktop
+        position: { xs: 'static', sm: 'fixed' },
+        bottom: { sm: 0 },
+        left: { sm: 0 },
+        right: { sm: 0 },
+        // Below MUI modals (1300) so dialogs aren't covered
+        zIndex: 1200,
+        borderTop: '1px solid var(--color-border)',
+        pb: { xs: 'calc(env(safe-area-inset-bottom) + 6px)', sm: 'env(safe-area-inset-bottom)' },
+        // Hide on simulator page for mobile
+        display: isSimulator ? { xs: 'none', sm: 'block' } : 'block',
       }}
     >
       <Container maxWidth={false} sx={{ maxWidth: '1000px', px: { xs: 1.5, sm: 2 } }}>
@@ -230,7 +239,7 @@ const Footer: React.FC = () => {
               padding: '6px 20px',
               textTransform: 'none',
               position: 'relative',
-              zIndex: 10002,
+              zIndex: 1,
               pointerEvents: 'auto',
               '&:hover': {
                 backgroundColor: '#C62828'

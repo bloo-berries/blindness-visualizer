@@ -252,7 +252,7 @@ const FamousBlindPeople: React.FC = () => {
   }, []);
 
   return (
-    <Box sx={{ minHeight: '100vh', backgroundColor: 'background.default', pb: 10 }}>
+    <Box sx={{ minHeight: '100dvh', backgroundColor: 'background.default', pb: 10 }}>
       <PageMeta
         title={selectedPersonData ? `${selectedPersonData.name} — ${selectedPersonData.condition}` : "Famous People with Vision Conditions"}
         description={selectedPersonData

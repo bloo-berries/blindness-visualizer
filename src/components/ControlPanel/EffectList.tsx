@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Box,
   Typography,
@@ -53,6 +54,7 @@ export const EffectList: React.FC<EffectListProps> = ({
   onDiplopiaDirectionChange,
   onOrientationChange
 }) => {
+  const { t } = useTranslation();
   // Search state
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -184,7 +186,7 @@ export const EffectList: React.FC<EffectListProps> = ({
       <TextField
         fullWidth
         size="small"
-        placeholder="Search conditions..."
+        placeholder={t('controlPanel.searchPlaceholder', 'Search conditions...')}
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
         sx={{ mb: 2 }}

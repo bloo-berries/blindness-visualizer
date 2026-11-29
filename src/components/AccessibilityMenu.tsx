@@ -259,7 +259,7 @@ const AccessibilityMenu: React.FC = () => {
               minWidth: 320,
               maxWidth: 400,
               mt: 1,
-              maxHeight: 'calc(100vh - 100px)',
+              maxHeight: 'calc(100dvh - 100px)',
               overflow: 'auto',
               '& .MuiMenuItem-root': {
                 py: 1.5,

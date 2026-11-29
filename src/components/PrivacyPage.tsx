@@ -10,7 +10,7 @@ const PrivacyPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <Box sx={{ minHeight: '100vh', backgroundColor: 'background.default', pb: 10 }}>
+    <Box sx={{ minHeight: '100dvh', backgroundColor: 'background.default', pb: 10 }}>
       <PageMeta
         title="Privacy Policy"
         description="Privacy policy for The Blind Spot vision condition simulator."
